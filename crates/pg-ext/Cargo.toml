@@ -1,0 +1,54 @@
+[package]
+name = "pg-ext"
+description = "High-performance Redis-like interface on top of PostgreSQL"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+readme = "README.md"
+keywords = ["postgresql", "redis", "cache", "queue", "pubsub"]
+categories = ["database", "caching", "asynchronous"]
+
+[dependencies]
+# Database
+sqlx = { workspace = true, features = [
+    "postgres",
+    "runtime-tokio",
+    "tls-rustls",
+    "json",
+    "time",
+    "uuid",
+] }
+
+# Async Runtime
+tokio = { workspace = true, features = ["full"] }
+tokio-util = { workspace = true }
+
+# Serialization
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+
+# Error Handling
+thiserror = { workspace = true }
+
+# Observability
+tracing = { workspace = true }
+
+# Time & UUID
+time = { workspace = true, features = ["serde"] }
+
+# Utilities
+num_cpus = { workspace = true }
+
+[dev-dependencies]
+chrono = { workspace = true }
+criterion = { workspace = true, features = ["async_tokio"] }
+eyre = { workspace = true }
+redis = { workspace = true, features = ["tokio-comp"] }
+tokio = { workspace = true, features = ["full", "test-util", "macros"] }
+tracing-subscriber = { workspace = true }
+
+[[bench]]
+name = "benchmarks"
+harness = false
